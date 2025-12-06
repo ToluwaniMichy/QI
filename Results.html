@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Quiz results</title>
+	<style>
+body{ 
+	background:linear-gradient(to left,#A9E5BB,#FFC914);
+	display:flex;
+	justify-content:center;
+	align-items:center;
+	height:100vh;
+	margin:0;
+}
+	.quiz-contaner{
+	background:#104829;
+	padding:30px;
+	border-radius:20px;
+	text-align:center;
+	width:90%;
+	max-width:400px;
+	border-radius:30px;
+	}
+
+.btn:hover{
+background-color:#333;
+}
+label{
+background-color:lightcyan;
+border-radius: 30px;
+}
+form{
+	border-radius:30px;
+}
+	</style>
+</head>
+<body>
+<div class="quiz-contaner"> 
+	<h1> congratulationsヾ(•ω•`)o👍👍👍👍</h1>
+	<p id="scoreText"> Calculating your score...</p>
+  <p> 5 out of 5! </p>
+
+	<a href="index.html" class="btn" onclick="localStorage.clear()">Restart quiz</a>
+</div>
+<script>
+// Save correct/incorrect for each question
+function saveAnswer(questionNumber, isCorrect) {
+    localStorage.setItem("q" + questionNumber, isCorrect ? 1 : 0);
+}
+
+// Check selected radio button
+function checkAnswer(questionNumber, correctIndex) {
+    const options = document.querySelectorAll('input[name="q1"]');
+    let selected = -1;
+
+    options.forEach((opt, i) => {
+        if (opt.checked) selected = i;
+    });
+
+    if (selected === -1) {
+        alert("Please choose an answer!");
+        return false;
+    }
+
+    saveAnswer(questionNumber, selected === correctIndex);
+
+    return true; // allows page to change
+}
+
+// Show final score
+function showResults() {
+    let score = 0;
+    for (let i = 1; i <= 4; i++) {
+        score += Number(localStorage.getItem("q" + i));
+    }
+    document.getElementById("result").innerHTML =
+        "You scored <b>" + score + "/4</b>!";
+}
+
+</script>
+</body>
+</html>
